@@ -1,0 +1,46 @@
+# Bouwt de package en start er een echte shop mee (de template vendure-railway, met deze
+# build in plaats van de npm-versie). Zo zie je vóór een release of een Vendure-bump werkt.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres, POSTGRES_DB: ci }
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 12
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/ci
+      SUPERADMIN_USERNAME: superadmin
+      SUPERADMIN_PASSWORD: ci-only
+      COOKIE_SECRET: ci-only
+      VENDURE_ENCRYPTION_KEY: ci-only-not-a-real-key
+      PUBLIC_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { repository: Bureauvdo/vendure-railway, path: shop, persist-credentials: false }
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with: { node-version: '22', cache: npm }
+      - run: npm ci && npm run build && npm pack
+      - name: Template-shop met deze build
+        working-directory: shop
+        run: |
+          npm ci
+          npm i -w server --no-save ../bureauvdo-vendure-core-*.tgz
+          npm run build -w server
+          npm run migrate -w server
+          npx -w server bvdo-vendure check || echo "::warning::Deze Vendure-versie wijzigt het schema: shops hebben een migratie nodig (fleet-recept in docs/UPDATING.md van de template)."
+          npx -w server bvdo-vendure init
+          npm run start -w server > /tmp/server.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf localhost:3000/health >/dev/null && break; sleep 2; done
+          node ../test/smoke.mjs || { cat /tmp/server.log; exit 1; }

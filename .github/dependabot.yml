@@ -1,0 +1,17 @@
+# Alle Vendure-pakketten in één PR, zodat ze nooit uit de pas lopen. CI start er een
+# template-shop mee; groen → mergen en een release taggen (README).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday, time: '05:00', timezone: Europe/Amsterdam }
+    cooldown: { default-days: 3 }
+    groups:
+      vendure:
+        patterns: ['@vendure/*', '@vendure-community/*', 'stripe', '@mollie/api-client']
+      overig:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }

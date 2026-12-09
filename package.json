@@ -1,0 +1,43 @@
+{
+  "name": "@bureauvdo/vendure-core",
+  "version": "0.1.0",
+  "private": false,
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "bvdo-vendure": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1187.0",
+    "@aws-sdk/lib-storage": "3.1187.0",
+    "@mollie/api-client": "4.7.0",
+    "@vendure-community/mollie-plugin": "1.0.3",
+    "@vendure-community/stripe-plugin": "2.0.0",
+    "@vendure/asset-server-plugin": "3.8.2",
+    "@vendure/cli": "3.8.2",
+    "@vendure/common": "3.8.2",
+    "@vendure/core": "3.8.2",
+    "@vendure/dashboard": "3.8.2",
+    "@vendure/email-plugin": "3.8.2",
+    "@vendure/graphiql-plugin": "3.8.2",
+    "dotenv": "18.0.10",
+    "pg": "8.23.1",
+    "stripe": "23.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/pg": "^8.23.1",
+    "typescript": "5.8.3"
+  }
+}
