@@ -1,5 +1,6 @@
 # Publiceert naar npm bij een versietag: `npm version minor && git push --follow-tags`.
-# Vereist repo-secret NPM_TOKEN (granular token met publish-rechten op @bvdo).
+# Trusted publishing (OIDC): npm vertrouwt deze workflow, er is geen token of secret nodig.
+# Instellen op npmjs.com → @bvdo/vendure-core → Settings → Trusted publisher (release.yml).
 name: Release
 
 on:
@@ -8,7 +9,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # npm provenance
+  id-token: write # trusted publishing + provenance
 
 jobs:
   publish:
@@ -19,6 +20,4 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with: { node-version: '22', registry-url: 'https://registry.npmjs.org' }
       - run: npm ci && npm run build
-      - run: npm publish --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npx -y npm@11 publish --access public # trusted publishing vraagt npm >= 11.5
