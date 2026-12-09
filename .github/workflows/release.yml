@@ -1,5 +1,5 @@
 # Publiceert naar npm bij een versietag: `npm version minor && git push --follow-tags`.
-# Vereist repo-secret NPM_TOKEN (granular token met publish-rechten op @bureauvdo).
+# Vereist repo-secret NPM_TOKEN (granular token met publish-rechten op @bvdo).
 name: Release
 
 on:

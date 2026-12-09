@@ -36,7 +36,7 @@ jobs:
         working-directory: shop
         run: |
           # Geen npm ci: de shop moet deze build krijgen, niet de versie uit zijn lockfile.
-          npm install --no-audit --no-fund -w server ../bureauvdo-vendure-core-*.tgz
+          npm install --no-audit --no-fund -w server ../bvdo-vendure-core-*.tgz
           npm run build -w server
           npm run migrate -w server
           npx -w server bvdo-vendure check || echo "::warning::Deze Vendure-versie wijzigt het schema: shops hebben een migratie nodig (fleet-recept in docs/UPDATING.md van de template)."

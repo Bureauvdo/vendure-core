@@ -1,4 +1,4 @@
-# @bureauvdo/vendure-core
+# @bvdo/vendure-core
 
 De gedeelde Vendure-basis van alle webshops van Bureau van den Oever
 (template: [Bureauvdo/vendure-railway](https://github.com/Bureauvdo/vendure-railway)).
@@ -8,7 +8,7 @@ versie van deze package.**
 
 ```ts
 // apps/server/src/vendure-config.ts in een shop
-import { bvdoConfig } from '@bureauvdo/vendure-core';
+import { bvdoConfig } from '@bvdo/vendure-core';
 import { VendureConfig } from '@vendure/core';
 
 export const config: VendureConfig = bvdoConfig({ dir: __dirname, plugins: [/* eigen */], config: {/* afwijkingen */} });
